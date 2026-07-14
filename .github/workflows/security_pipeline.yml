@@ -1,29 +1,29 @@
 name: DevSecOps Cloud Security Pipeline
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+on: [push]
 
 jobs:
   security-scans:
     name: Run Automated Security Guarddogs
     runs-on: ubuntu-latest
+    
+    # ADD THESE TWO LINES HERE:
+    permissions:
+      contents: read
 
     steps:
-    - name: Check out the code
-      uses: actions/checkout@v4
+      - name: Check out the code
+        uses: actions/checkout@v4
 
-    - name: Run Semgrep (Code Flaw Scanner)
-      uses: semgrep/semgrep-action@v1
-      with:
-        config: p/default
+      - name: Run Semgrep (Code Flaw Scanner)
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: p/default
 
-    - name: Run Trivy (Dependency Vulnerability Scanner)
-      uses: aquasecurity/trivy-action@master
-      with:
-        scan-type: 'fs'
-        format: 'table'
-        exit-code: '1'
-        severity: 'CRITICAL,HIGH'
+      - name: Run Trivy (Dependency Vulnerability Scanner)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH'
