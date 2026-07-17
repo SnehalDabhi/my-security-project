@@ -1,4 +1,5 @@
-🚀 Automated LLMOps DevSecOps Pipeline Framework:
+🚀 Automated LLMOps DevSecOps Pipeline Framework
+---
 This project is my flagship automation framework. It acts as a security gatekeeper within the software supply chain, ensuring that insecure code, vulnerable dependencies, or flawed AI configurations never reach production.
 Every commit (git push) triggers a GitHub Actions workflow that spins up an isolated Ubuntu runner. The pipeline enforces three security gates — SAST, SCA, and AI Red Teaming — before allowing deployment.
 ---
